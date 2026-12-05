@@ -6,63 +6,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA - VPS Hosting</title>
 <style>
-body{font-family:Arial;background:#0a0a1a;color:white;margin:0;text-align:center}
-nav{padding:20px;display:flex;justify-content:space-between;align-items:center}
-nav a{color:white;margin:0 10px;text-decoration:none}
-.btn{background:#7c3aed;color:white;padding:12px 22px;border-radius:25px;text-decoration:none;display:inline-block;border:none;cursor:pointer}
-section{padding:60px 20px}
-.card{background:#1a1a2e;padding:25px;border-radius:15px;margin:15px;display:inline-block;width:250px;vertical-align:top}
-input,select,textarea{padding:12px;width:90%;max-width:350px;margin:8px;border-radius:8px;border:none}
+body {
+  font-family: Arial;
+  background: #0a0a1a;
+  color: white;
+  margin: 0;
+  text-align: center;
+}
+nav {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+.btn {
+  background: #7c3aed;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+section {
+  padding: 60px 20px;
+}
+.card {
+  background: #1a1a2e;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 15px;
+  display: inline-block;
+  width: 250px;
+  vertical-align: top;
+}
+input, select, textarea {
+  padding: 12px;
+  width: 90%;
+  max-width: 350px;
+  margin: 8px;
+  border-radius: 8px;
+  border: none;
+}
 </style>
 </head>
 <body>
 
 <nav>
-<div><b>NEXORA</b></div>
-<div>
-<a href="#services">Services</a>
-<a href="#faq">FAQ</a>
-<a href="#register" class="btn">Get Started</a>
-</div>
+  <div><b>NEXORA</b></div>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#terms">Terms</a>
+    <a href="#faq">FAQ</a>
+    <a href="#register" class="btn">Get Started</a>
+  </div>
 </nav>
 
 <section>
-<h1>Power Your Vision With NEXORA</h1>
-<p>High-performance VPS Hosting for the next generation.</p>
-<a href="#register" class="btn">Register Interest</a>
-<a href="#services" class="btn">View Services</a>
+  <h1>Power Your Vision With NEXORA</h1>
+  <p>High-performance VPS Hosting for the next generation.</p>
+  <a href="#register" class="btn">Register Interest</a>
+  <a href="#services" class="btn">View Services</a>
 </section>
 
 <section id="services">
-<h2>Our VPS Hosting Packages</h2>
-<div class="card"><h3>Starter</h3><p>2 vCPU / 4GB RAM / 50GB SSD</p><h2>$9/mo</h2><a href="#register" class="btn">Choose Starter</a></div>
-<div class="card"><h3>Business</h3><p>4 vCPU / 8GB RAM / 100GB SSD</p><h2>$19/mo</h2><a href="#register" class="btn">Choose Business</a></div>
-<div class="card"><h3>Enterprise</h3><p>8 vCPU / 16GB RAM / 200GB SSD</p><h2>$39/mo</h2><a href="#register" class="btn">Choose Enterprise</a></div>
+  <h2>Our VPS Hosting Packages</h2>
+  <div class="card">
+    <h3>Starter</h3>
+    <p>2 vCPU / 4GB RAM / 50GB SSD</p>
+    <h2>$9/mo</h2>
+    <a href="#register" class="btn">Choose Starter</a>
+  </div>
+  <div class="card">
+    <h3>Business</h3>
+    <p>4 vCPU / 8GB RAM / 100GB SSD</p>
+    <h2>$19/mo</h2>
+    <a href="#register" class="btn">Choose Business</a>
+  </div>
+  <div class="card">
+    <h3>Enterprise</h3>
+    <p>8 vCPU / 16GB RAM / 200GB SSD</p>
+    <h2>$39/mo</h2>
+    <a href="#register" class="btn">Choose Enterprise</a>
+  </div>
 </section>
 
 <section id="register">
-<h2>Register Interest</h2>
-<p>Fill this form, we will contact you.</p>
-<form id="interestForm">
-<input type="text" id="name" placeholder="Your Name" required><br>
-<input type="email" id="email" placeholder="Your Email" required><br>
-<select id="package"><option>Starter - $9</option><option>Business - $19</option><option>Enterprise - $39</option></select><br>
-<textarea id="message" placeholder="Your Message (Optional)"></textarea><br>
-<button class="btn" type="submit">Submit Interest</button>
-</form>
+  <h2>Register Interest</h2>
+  <p>Fill this form, we will contact you.</p>
+  <form id="interestForm">
+    <input type="text" id="name" placeholder="Your Name" required><br>
+    <input type="email" id="email" placeholder="Your Email" required><br>
+    <select id="package">
+      <option>Starter - $9</option>
+      <option>Business - $19</option>
+      <option>Enterprise - $39</option>
+    </select><br>
+    <textarea id="message" placeholder="Your Message (Optional)"></textarea><br>
+    <button class="btn" type="submit">Submit Interest</button>
+  </form>
 </section>
 
 <section id="faq">
-<h2>FAQ</h2>
-<p><b>Q: Is NEXORA live now?</b><br>Yes, we are live now! You can register your interest.</p>
-<p><b>Q: How will I pay?</b><br>Later via Paddle - International Payment.</p>
-<p><b>Q: When will VPS start?</b><br>After payment + server setup is complete.</p>
+  <h2>FAQ</h2>
+  <p><b>Q: Is NEXORA live now?</b><br>Yes, we are live now! You can register your interest.</p>
+  <p><b>Q: How will I pay?</b><br>Later via Paddle - International Payment.</p>
+  <p><b>Q: When will VPS start?</b><br>After payment + server setup is complete.</p>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" style="padding:60px 20px;">
+  <h2>About NEXORA</h2>
+  <p style="max-width:700px; margin:15px auto; color:#ddd; line-height:1.7;">
+    NEXORA is a premium VPS hosting brand from Bangladesh.
+    Our mission is to provide fast, secure and affordable VPS
+    for developers, gamers, businesses and creators.
+    We focus on high performance NVMe storage, 99.9% uptime
+    and friendly support via WhatsApp.
+  </p>
+  <p>✅ NVMe SSD Speed | ✅ 24/7 WhatsApp Support | ✅ Affordable Pricing | ✅ Instant Setup</p>
+</section>
+
+<!-- TERMS & REFUND -->
+<section id="terms" style="padding:60px 20px;">
+  <div style="max-width:800px; margin:auto; text-align:left;">
+    <h2 style="text-align:center;">Terms of Service</h2>
+    <p style="line-height:1.7;">
+      1. By purchasing from NEXORA, you agree to use our services legally.<br>
+      2. Illegal activities, spam, hacking, or abuse is strictly prohibited.<br>
+      3. We provide 99.9% uptime guarantee.<br>
+      4. You are responsible for your data backup.
+    </p>
+
+    <h2 style="text-align:center; margin-top:40px;">Refund Policy</h2>
+    <p style="line-height:1.7;">
+      1. If your VPS is not delivered within 24 hours, you get full refund.<br>
+      2. If server has major hardware issue within 3 days, we will replace or refund.<br>
+      3. Refund is not available after you use VPS for illegal activity.<br>
+      4. To request refund, contact us on WhatsApp: +8801917716922
+    </p>
+  </div>
 </section>
 
 <section id="contact">
-<h2>Follow the growth of NEXORA</h2>
-<p>Email: mdhabibss15987@gmail.com</p>
-<a href="mailto:mdhabibss15987@gmail.com" class="btn">Email Us</a>
+  <h2>Follow the growth of NEXORA</h2>
+  <p>Email: mdhabibss15987@gmail.com</p>
+  <a href="mailto:mdhabibss15987@gmail.com" class="btn">Email Us</a>
 </section>
 
 <script>
