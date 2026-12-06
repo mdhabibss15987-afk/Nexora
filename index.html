@@ -146,5 +146,12 @@ document.getElementById('interestForm').addEventListener('submit', function(e) {
   window.open(whatsappURL, "_blank");
 });
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseUrl = 'https://sofvpoatgwsijisfeova.supabase.co';
+  const supabaseKey = 'sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2';
+  const mySupabase = supabase.createClient(supabaseUrl, supabaseKey);
+  console.log('Supabase Connected!');
+</script>
+  </body>
 </html>
