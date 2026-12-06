@@ -4,242 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="description" content="NEXORA Cloud Infrastructure and VPS Hosting. Affordable VPS solutions for developers, businesses and creators.">
 <title>NEXORA - VPS Hosting</title>
 <style>
-body {
-  font-family: Arial;
-  background: #0a0a1a;
-  color: white;
-  margin: 0;
-  text-align: center;
-}
-nav {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-nav a {
-  color: white;
-  margin: 0 10px;
-  text-decoration: none;
-}
-.btn {
-  background: #7c3aed;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 25px;
-  text-decoration: none;
-  display: inline-block;
-  border: none;
-  cursor: pointer;
-}
-section {
-  padding: 60px 20px;
-}
-.card {
-  background: #1a1a2e;
-  padding: 25px;
-  border-radius: 15px;
-  margin: 15px;
-  display: inline-block;
-  width: 250px;
-  vertical-align: top;
-}
-input, select, textarea {
-  padding: 12px;
-  width: 90%;
-  max-width: 350px;
-  margin: 8px;
-  border-radius: 8px;
-  border: none;
-}
-.policy-box{
-  max-width:800px;
-  margin:auto;
-  text-align:left;
-  background:#1a1a2e;
-  padding:30px 22px;
-  border-radius:15px;
-  line-height:1.8;
-  color:#ddd;
-}
-.policy-box h2{ color:white; text-align:center; }
-.policy-box h3{ color:white; margin-top:30px; }
-footer{
-  padding:30px 20px;
-  background:#07071a;
-  color:#aaa;
-  font-size:14px;
-}
-footer a{ color:#ccc; text-decoration:none; margin:0 8px; }
-.whatsapp-float{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  background:#25D366;
-  color:white;
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:28px;
-  text-decoration:none;
-  z-index:999;
-  box-shadow:0 4px 15px rgba(0,0,0,0.4);
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#0a0a1a;color:white;margin:0;text-align:center}
+nav{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:#07071a}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:white;margin:5px 8px;text-decoration:none;font-size:14px}
+nav a:hover,footer a:hover{color:#a78bfa}
+.btn{background:#7c3aed;color:white;padding:12px 22px;border-radius:25px;text-decoration:none;display:inline-block;border:none;cursor:pointer;margin:5px}
+.btn:hover{background:#6d28d9}
+section{padding:65px 20px}
+.hero{padding:110px 20px;background:linear-gradient(135deg,#10102d,#24104b,#0a0a1a)}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{color:#ccc;font-size:18px}
+.card{background:#1a1a2e;padding:28px 20px;border-radius:15px;margin:15px;display:inline-block;width:260px;vertical-align:top;border:1px solid #30264d}
+.card h2{color:#a78bfa}
+.card p{color:#ccc;line-height:1.7}
+input,select,textarea{padding:14px;width:90%;max-width:400px;margin:8px;border-radius:8px;border:none;font-size:15px}
+textarea{min-height:100px}
+.policy-box{max-width:850px;margin:auto;text-align:left;background:#1a1a2e;padding:30px 22px;border-radius:15px;line-height:1.8;color:#ddd;border:1px solid #30264d}
+.policy-box h2{color:white;text-align:center}
+.policy-box h3{color:#a78bfa;margin-top:25px}
+.policy-box a{color:#a78bfa}
+.feature{color:#c4b5fd;line-height:2}
+footer{padding:35px 20px;background:#07071a;color:#aaa;font-size:14px;line-height:2}
+footer a{color:#ccc;text-decoration:none;margin:0 8px}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:999}
+@media(max-width:600px){nav{justify-content:center}nav div:last-child{display:flex;flex-wrap:wrap;justify-content:center}nav a{font-size:13px}.hero{padding:75px 15px}.card{width:90%;max-width:350px}.policy-box{padding:22px 16px}}
 </style>
 </head>
 <body>
-
 <nav>
-  <div><b>NEXORA</b></div>
+  <div class="logo">NEXORA</div>
   <div>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#terms">Terms</a>
-    <a href="#faq">FAQ</a>
+    <a href="#services">Services</a><a href="#about">About</a><a href="#terms">Terms</a><a href="#faq">FAQ</a>
     <a href="#register" class="btn">Get Started</a>
   </div>
 </nav>
-
-<section>
+<section class="hero">
   <h1>Power Your Vision With NEXORA</h1>
   <p>High-performance VPS Hosting for the next generation.</p>
-  <a href="#register" class="btn">Register Interest</a>
-  <a href="#services" class="btn">View Services</a>
+  <p>Reliable Cloud Infrastructure for Developers and Businesses.</p>
+  <a href="#register" class="btn">Register Interest</a><a href="#services" class="btn">View Services</a>
 </section>
-
 <section id="services">
-  <h2>Our VPS Hosting Packages</h2>
-  <div class="card">
-    <h3>Starter</h3>
-    <p>2 vCPU / 4GB RAM / 50GB SSD</p>
-    <h2>$9/mo</h2>
-    <a href="#register" class="btn">Choose Starter</a>
-  </div>
-  <div class="card">
-    <h3>Business</h3>
-    <p>4 vCPU / 8GB RAM / 100GB SSD</p>
-    <h2>$19/mo</h2>
-    <a href="#register" class="btn">Choose Business</a>
-  </div>
-  <div class="card">
-    <h3>Enterprise</h3>
-    <p>8 vCPU / 16GB RAM / 200GB SSD</p>
-    <h2>$39/mo</h2>
-    <a href="#register" class="btn">Choose Enterprise</a>
-  </div>
+  <h2>Our VPS Hosting Packages</h2><p>Choose the VPS package that fits your needs.</p>
+  <div class="card"><h3>Starter</h3><p>2 vCPU<br>4GB RAM<br>50GB SSD</p><h2>$9 / Month</h2><a href="#register" class="btn">Choose Starter</a></div>
+  <div class="card"><h3>Business</h3><p>4 vCPU<br>8GB RAM<br>100GB SSD</p><h2>$19 / Month</h2><a href="#register" class="btn">Choose Business</a></div>
+  <div class="card"><h3>Enterprise</h3><p>8 vCPU<br>16GB RAM<br>200GB SSD</p><h2>$39 / Month</h2><a href="#register" class="btn">Choose Enterprise</a></div>
+  <p style="color:#aaa;margin-top:25px">Pricing and availability are subject to confirmation.</p>
 </section>
-
 <section id="register">
-  <h2>Register Interest</h2>
-  <p>Fill this form, we will contact you.</p>
+  <h2>Register Interest</h2><p>Submit your information. Our team will contact you.</p>
   <form id="interestForm">
     <input type="text" id="name" placeholder="Your Name" required><br>
     <input type="email" id="email" placeholder="Your Email" required><br>
-    <select id="package">
-      <option>Starter - $9</option>
-      <option>Business - $19</option>
-      <option>Enterprise - $39</option>
+    <select id="package" required>
+      <option value="Starter - $9/month">Starter - $9/month</option>
+      <option value="Business - $19/month">Business - $19/month</option>
+      <option value="Enterprise - $39/month">Enterprise - $39/month</option>
     </select><br>
     <textarea id="message" placeholder="Your Message (Optional)"></textarea><br>
     <button class="btn" type="submit">Submit Interest</button>
   </form>
+  <p style="color:#aaa;font-size:13px">Submitting this form opens WhatsApp to send your inquiry.</p>
 </section>
-
-<section id="faq">
-  <h2>FAQ</h2>
-  <p><b>Q: Is NEXORA live now?</b><br>Yes, we are live now! You can register your interest.</p>
-  <p><b>Q: How will I pay?</b><br>Later via Paddle - International Payment.</p>
-  <p><b>Q: When will VPS start?</b><br>After payment + server setup is complete.</p>
-</section>
-
-<!-- ABOUT US -->
-<section id="about" style="padding:60px 20px;">
+<section id="about">
   <h2>About NEXORA</h2>
-  <p style="max-width:700px; margin:15px auto; color:#ddd; line-height:1.7;">
-    NEXORA is a premium VPS hosting brand from Bangladesh.
-    Our mission is to provide fast, secure and affordable VPS
-    for developers, gamers, businesses and creators.
-    We focus on high performance NVMe storage, 99.9% uptime
-    and friendly support via WhatsApp.
-  </p>
-  <p>✅ NVMe SSD Speed | ✅ 24/7 WhatsApp Support | ✅ Affordable Pricing | ✅ Instant Setup</p>
+  <p style="max-width:700px;margin:15px auto;color:#ddd;line-height:1.8">NEXORA is a cloud infrastructure and VPS hosting brand from Bangladesh. Our mission is to provide affordable and scalable VPS solutions for developers, businesses, gamers and creators. We aim to build reliable hosting solutions with performance, security and customer support.</p>
+  <div class="feature">✓ VPS Hosting Solutions<br>✓ NVMe Storage Options<br>✓ Flexible Hosting Packages<br>✓ WhatsApp Customer Support</div>
 </section>
-
-<!-- TERMS & REFUND - তোমার আগের লেখা ঠিক রাখা হয়েছে -->
-<section id="terms" style="padding:60px 20px;">
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="card"><h3>Is NEXORA live now?</h3><p>Our website is available for registration of interest. VPS service availability will be confirmed before ordering.</p></div>
+  <div class="card"><h3>How can I pay?</h3><p>International payment integration is planned. Payment methods will be announced when available.</p></div>
+  <div class="card"><h3>When will VPS start?</h3><p>Service delivery will begin after payment confirmation and server provisioning.</p></div>
+  <div class="card"><h3>How can I contact support?</h3><p>You can contact NEXORA through our WhatsApp support number.</p></div>
+</section>
+<section id="terms">
   <div class="policy-box">
-    <h2>Terms of Service</h2>
+    <h2>Terms &amp; Conditions</h2>
     <p>
-      1. By purchasing from NEXORA, you agree to use our services legally.<br>
-      2. Illegal activities, spam, hacking, or abuse is strictly prohibited.<br>
-      3. We provide 99.9% uptime guarantee.<br>
-      4. You are responsible for your data backup.<br>
-      5. NEXORA may suspend any service if it is used for illegal activity, spam, DDoS, phishing or malware.<br>
-      6. You must provide correct name, email and contact information during order.<br>
-      7. VPS resources must be used fairly. Excessive abuse that affects other users is not allowed.<br>
-      8. NEXORA may update these Terms at any time. Updated Terms will be published on this page.
+      1. By ordering NEXORA services, customers agree to these terms.<br>
+      2. Illegal activities, spam, hacking, phishing, malware distribution and abuse are strictly prohibited.<br>
+      3. NEXORA targets 99.9% service uptime where supported by its infrastructure. Actual uptime may vary, and maintenance or external network issues may affect availability.<br>
+      4. Customers are responsible for maintaining their own data backups.<br>
+      5. NEXORA reserves the right to suspend services involved in illegal or prohibited activities.<br>
+      6. Customers must provide accurate registration and contact information.<br>
+      7. Customers must not misuse server resources or interfere with other customers' services.<br>
+      8. NEXORA may update these terms when necessary. Updated terms will be published on this website.
     </p>
-
-    <h2 style="margin-top:40px;">Refund Policy</h2>
+    <h2 style="margin-top:40px">Refund Policy</h2>
     <p>
-      1. If your VPS is not delivered within 24 hours, you get full refund.<br>
-      2. If server has major hardware issue within 3 days, we will replace or refund.<br>
-      3. Refund is not available after you use VPS for illegal activity.<br>
-      4. To request refund, contact us on WhatsApp: +8801917716922<br>
-      5. Refund request must be made within 3 days of purchase with order details and issue proof.<br>
-      6. Refund will be sent to the same payment method used for purchase, within 5-7 working days after approval.
+      1. If a paid VPS order is not delivered within 24 hours, the customer may request a full refund.<br>
+      2. If a major server hardware issue occurs within 3 days of delivery, NEXORA will investigate and offer a replacement or refund as appropriate.<br>
+      3. Refunds are not available when a service has been used for illegal activities or prohibited purposes.<br>
+      4. Refund requests must include order information and a description of the issue.<br>
+      5. Approved refunds will be processed to the original payment method, subject to payment provider processing times.<br>
+      6. To request a refund, contact our support team.
     </p>
-
-    <h2 style="margin-top:40px;" id="privacy">Privacy Policy</h2>
+    <p style="text-align:center"><a href="https://wa.me/8801917716922" class="btn" target="_blank" rel="noopener">Contact for Refund</a></p>
+    <h2 style="margin-top:40px" id="privacy">Privacy Policy</h2>
     <p>
-      1. We collect only your name, email and order information to provide VPS service.<br>
-      2. Your data is never sold to anyone.<br>
-      3. We use your contact information only for support, order delivery and important updates.<br>
-      4. You can request to delete your data anytime by contacting us on WhatsApp or Email.
+      1. We request information such as name, email and service requirements to respond to customer inquiries.<br>
+      2. Information submitted through our interest form is transferred to WhatsApp when the customer chooses to submit the inquiry.<br>
+      3. We do not intentionally sell customer personal information to third parties.<br>
+      4. Information may be shared with service providers when necessary to provide requested services or comply with applicable laws.<br>
+      5. Customers should avoid sending passwords, payment card details or other sensitive information through the inquiry form.<br>
+      6. Customers may contact us to request information about their personal data or request its deletion, subject to legal and operational requirements.
     </p>
-
-    <p style="text-align:center; margin-top:30px; color:#aaa; font-size:14px;">
-      Last Updated: 06 December 2026 | NEXORA, Bangladesh<br>
-      Contact: mdhabibss15987@gmail.com | WhatsApp: +8801917716922
-    </p>
+    <h3>Contact Information</h3>
+    <p>Business: NEXORA<br>Country: Bangladesh<br>Email: mdhabibss15987@gmail.com<br>WhatsApp: +8801917716922</p>
+    <p style="text-align:center;margin-top:30px;color:#aaa;font-size:13px">Last Updated: 06 December 2026<br>© 2026 NEXORA. All Rights Reserved.</p>
   </div>
 </section>
-
 <section id="contact">
-  <h2>Follow the growth of NEXORA</h2>
-  <p>Email: mdhabibss15987@gmail.com</p>
+  <h2>Follow the Growth of NEXORA</h2><p>Email: mdhabibss15987@gmail.com</p>
   <a href="mailto:mdhabibss15987@gmail.com" class="btn">Email Us</a>
+  <a href="https://wa.me/8801917716922" class="btn" target="_blank" rel="noopener">WhatsApp Us</a>
 </section>
-
 <footer>
-  <b style="color:white;">NEXORA</b><br><br>
-  <a href="#services">Services</a>
-  <a href="#about">About</a>
-  <a href="#terms">Terms & Conditions</a>
-  <a href="#terms">Refund Policy</a>
-  <a href="#privacy">Privacy Policy</a>
-  <br><br>
-  <p>© 2026 NEXORA. All Rights Reserved. Made in Bangladesh.</p>
+  <b style="color:white;font-size:22px">NEXORA</b>
+  <p>Cloud Infrastructure &amp; VPS Hosting</p>
+  <a href="#services">Services</a><a href="#about">About</a><a href="#terms">Terms &amp; Conditions</a><a href="#terms">Refund Policy</a><a href="#privacy">Privacy Policy</a>
+  <p>© 2026 NEXORA. All Rights Reserved.</p><p>Made in Bangladesh.</p>
 </footer>
-
-<a class="whatsapp-float" href="https://wa.me/8801917716922?text=Hello%20NEXORA%2C%20I%20want%20VPS%20Hosting" target="_blank">💬</a>
-
+<a class="whatsapp-float" href="https://wa.me/8801917716922?text=Hello%20NEXORA%2C%20I%20want%20VPS%20Hosting" target="_blank" rel="noopener" aria-label="Contact NEXORA on WhatsApp">💬</a>
 <script>
-document.getElementById('interestForm').addEventListener('submit', function(e){
+document.getElementById('interestForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  var name = document.getElementById('name').value;
-  var email = document.getElementById('email').value;
-  var pkg = document.getElementById('package').value;
-  var msg = document.getElementById('message').value;
-  var text = "New NEXORA Interest%0A%0AName: " + encodeURIComponent(name) + "%0AEmail: " + encodeURIComponent(email) + "%0APackage: " + encodeURIComponent(pkg) + "%0AMessage: " + encodeURIComponent(msg);
-  window.open("https://wa.me/8801917716922?text=" + text, "_blank");
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const pkg = document.getElementById('package').value;
+  const msg = document.getElementById('message').value.trim();
+  const text = "New NEXORA Interest\n\nName: " + name + "\nEmail: " + email + "\nPackage: " + pkg + "\nMessage: " + msg;
+  const whatsappURL = "https://wa.me/8801917716922?text=" + encodeURIComponent(text);
+  window.open(whatsappURL, "_blank");
 });
 </script>
-
 </body>
 </html>
