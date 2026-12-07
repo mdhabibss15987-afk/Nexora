@@ -5,153 +5,260 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a1a">
-<meta name="description" content="NEXORA Cloud Infrastructure and VPS Hosting. Affordable VPS solutions for developers, businesses and creators.">
+<meta name="description" content="NEXORA Cloud Infrastructure and VPS Hosting.">
 <title>NEXORA - VPS Hosting</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#0a0a1a;color:white;margin:0;text-align:center}
-nav{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:#07071a}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-nav a{color:white;margin:5px 8px;text-decoration:none;font-size:14px}
-nav a:hover,footer a:hover{color:#a78bfa}
-.btn{background:#7c3aed;color:white;padding:12px 22px;border-radius:25px;text-decoration:none;display:inline-block;border:none;cursor:pointer;margin:5px}
-.btn:hover{background:#6d28d9}
-section{padding:65px 20px}
-.hero{padding:110px 20px;background:linear-gradient(135deg,#10102d,#24104b,#0a0a1a)}
-.hero h1{font-size:clamp(32px,5vw,52px)}
-.hero p{color:#ccc;font-size:18px}
-.card{background:#1a1a2e;padding:28px 20px;border-radius:15px;margin:15px;display:inline-block;width:260px;vertical-align:top;border:1px solid #30264d}
-.card h2{color:#a78bfa}
-.card p{color:#ccc;line-height:1.7}
-input,select,textarea{padding:14px;width:90%;max-width:400px;margin:8px;border-radius:8px;border:none;font-size:15px}
-textarea{min-height:100px}
-.policy-box{max-width:850px;margin:auto;text-align:left;background:#1a1a2e;padding:30px 22px;border-radius:15px;line-height:1.8;color:#ddd;border:1px solid #30264d}
-.policy-box h2{color:white;text-align:center}
-.policy-box h3{color:#a78bfa;margin-top:25px}
-.policy-box a{color:#a78bfa}
-.feature{color:#c4b5fd;line-height:2}
-footer{padding:35px 20px;background:#07071a;color:#aaa;font-size:14px;line-height:2}
-footer a{color:#ccc;text-decoration:none;margin:0 8px}
-.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:999}
-@media(max-width:600px){nav{justify-content:center}nav div:last-child{display:flex;flex-wrap:wrap;justify-content:center}nav a{font-size:13px}.hero{padding:75px 15px}.card{width:90%;max-width:350px}.policy-box{padding:22px 16px}}
+:root{--bg:#0a0a1a;--panel:#1a1a2e;--purple:#7c3aed;--light:#a78bfa;--muted:#c9c7d5;--line:#30264d;--green:#25d366;--red:#ef4444}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;margin:0}
+nav{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#07071a;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:var(--light);letter-spacing:1px}nav .links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:var(--light)}nav a{color:#fff;text-decoration:none;font-size:14px}
+.btn{background:var(--purple);color:#fff;padding:12px 20px;border-radius:24px;text-decoration:none;display:inline-block;border:0;cursor:pointer;font-size:15px;margin:4px}
+.btn:hover{background:#6d28d9}.btn.secondary{background:#34304a}.btn.danger{background:#991b1b}.btn:disabled{opacity:.55;cursor:not-allowed}
+section{padding:58px 18px;text-align:center}.hero{padding:100px 18px;background:linear-gradient(135deg,#10102d,#24104b,#0a0a1a)}.hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}.hero p{color:#ddd;font-size:18px;line-height:1.6}
+.wrap{max-width:1050px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:25px}.card,.panel{background:var(--panel);padding:24px 20px;border-radius:15px;border:1px solid var(--line);text-align:left}.card{text-align:center}.card h2,.price{color:var(--light)}.card p,.muted{color:var(--muted);line-height:1.7}
+input,select,textarea{padding:13px;width:100%;margin:7px 0;border-radius:8px;border:1px solid #51466c;background:#fff;color:#171321;font-size:15px}textarea{min-height:90px;resize:vertical}
+label{display:block;text-align:left;font-size:14px;color:#ddd;margin-top:8px}
+.hidden{display:none!important}.status{padding:11px 14px;border-radius:9px;margin:12px 0;background:#24213a;color:#ddd;white-space:pre-wrap}.status.ok{border:1px solid #16834b}.status.err{border:1px solid #b91c1c}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}.tabs button{background:#30264d;color:white;border:0;border-radius:20px;padding:10px 16px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--light)}.table-wrap{overflow-x:auto}
+.policy{max-width:850px;margin:auto;text-align:left;background:var(--panel);padding:25px;border-radius:15px;border:1px solid var(--line);line-height:1.8;color:#ddd}
+footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-height:2}footer a{margin:0 8px}.wa{position:fixed;right:18px;bottom:18px;background:var(--green);color:#fff;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;text-decoration:none;font-size:25px;z-index:20}
+.small{font-size:12px;color:#aaa}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+@media(max-width:600px){nav{justify-content:center}nav .links{justify-content:center}.hero{padding:70px 15px}section{padding:45px 14px}.panel,.card{padding:18px 14px}table{font-size:12px}}
 </style>
 </head>
 <body>
 <nav>
   <div class="logo">NEXORA</div>
-  <div>
-    <a href="#services">Services</a><a href="#about">About</a><a href="#terms">Terms</a><a href="#faq">FAQ</a>
-    <a href="#register" class="btn">Get Started</a>
+  <div class="links">
+    <a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    <a href="#terms">Policies</a><a href="#account" class="btn">Login / Register</a>
   </div>
 </nav>
+
 <section class="hero">
-  <h1>Power Your Vision With NEXORA</h1>
-  <p>High-performance VPS Hosting for the next generation.</p>
-  <p>Reliable Cloud Infrastructure for Developers and Businesses.</p>
-  <a href="#register" class="btn">Register Interest</a><a href="#services" class="btn">View Services</a>
-</section>
-<section id="services">
-  <h2>Our VPS Hosting Packages</h2><p>Choose the VPS package that fits your needs.</p>
-  <div class="card"><h3>Starter</h3><p>2 vCPU<br>4GB RAM<br>50GB SSD</p><h2>$9 / Month</h2><a href="#register" class="btn">Choose Starter</a></div>
-  <div class="card"><h3>Business</h3><p>4 vCPU<br>8GB RAM<br>100GB SSD</p><h2>$19 / Month</h2><a href="#register" class="btn">Choose Business</a></div>
-  <div class="card"><h3>Enterprise</h3><p>8 vCPU<br>16GB RAM<br>200GB SSD</p><h2>$39 / Month</h2><a href="#register" class="btn">Choose Enterprise</a></div>
-  <p style="color:#aaa;margin-top:25px">Pricing and availability are subject to confirmation.</p>
-</section>
-<section id="register">
-  <h2>Register Interest</h2><p>Submit your information. Our team will contact you.</p>
-  <form id="interestForm">
-    <input type="text" id="name" placeholder="Your Name" required><br>
-    <input type="email" id="email" placeholder="Your Email" required><br>
-    <select id="package" required>
-      <option value="Starter - $9/month">Starter - $9/month</option>
-      <option value="Business - $19/month">Business - $19/month</option>
-      <option value="Enterprise - $39/month">Enterprise - $39/month</option>
-    </select><br>
-    <textarea id="message" placeholder="Your Message (Optional)"></textarea><br>
-    <button class="btn" type="submit">Submit Interest</button>
-  </form>
-  <p style="color:#aaa;font-size:13px">Submitting this form opens WhatsApp to send your inquiry.</p>
-</section>
-<section id="about">
-  <h2>About NEXORA</h2>
-  <p style="max-width:700px;margin:15px auto;color:#ddd;line-height:1.8">NEXORA is a cloud infrastructure and VPS hosting brand from Bangladesh. Our mission is to provide affordable and scalable VPS solutions for developers, businesses, gamers and creators. We aim to build reliable hosting solutions with performance, security and customer support.</p>
-  <div class="feature">✓ VPS Hosting Solutions<br>✓ NVMe Storage Options<br>✓ Flexible Hosting Packages<br>✓ WhatsApp Customer Support</div>
-</section>
-<section id="faq">
-  <h2>Frequently Asked Questions</h2>
-  <div class="card"><h3>Is NEXORA live now?</h3><p>Our website is available for registration of interest. VPS service availability will be confirmed before ordering.</p></div>
-  <div class="card"><h3>How can I pay?</h3><p>International payment integration is planned. Payment methods will be announced when available.</p></div>
-  <div class="card"><h3>When will VPS start?</h3><p>Service delivery will begin after payment confirmation and server provisioning.</p></div>
-  <div class="card"><h3>How can I contact support?</h3><p>You can contact NEXORA through our WhatsApp support number.</p></div>
-</section>
-<section id="terms">
-  <div class="policy-box">
-    <h2>Terms &amp; Conditions</h2>
-    <p>
-      1. By ordering NEXORA services, customers agree to these terms.<br>
-      2. Illegal activities, spam, hacking, phishing, malware distribution and abuse are strictly prohibited.<br>
-      3. NEXORA targets 99.9% service uptime where supported by its infrastructure. Actual uptime may vary, and maintenance or external network issues may affect availability.<br>
-      4. Customers are responsible for maintaining their own data backups.<br>
-      5. NEXORA reserves the right to suspend services involved in illegal or prohibited activities.<br>
-      6. Customers must provide accurate registration and contact information.<br>
-      7. Customers must not misuse server resources or interfere with other customers' services.<br>
-      8. NEXORA may update these terms when necessary. Updated terms will be published on this website.
-    </p>
-    <h2 style="margin-top:40px">Refund Policy</h2>
-    <p>
-      1. If a paid VPS order is not delivered within 24 hours, the customer may request a full refund.<br>
-      2. If a major server hardware issue occurs within 3 days of delivery, NEXORA will investigate and offer a replacement or refund as appropriate.<br>
-      3. Refunds are not available when a service has been used for illegal activities or prohibited purposes.<br>
-      4. Refund requests must include order information and a description of the issue.<br>
-      5. Approved refunds will be processed to the original payment method, subject to payment provider processing times.<br>
-      6. To request a refund, contact our support team.
-    </p>
-    <p style="text-align:center"><a href="https://wa.me/8801917716922" class="btn" target="_blank" rel="noopener">Contact for Refund</a></p>
-    <h2 style="margin-top:40px" id="privacy">Privacy Policy</h2>
-    <p>
-      1. We request information such as name, email and service requirements to respond to customer inquiries.<br>
-      2. Information submitted through our interest form is transferred to WhatsApp when the customer chooses to submit the inquiry.<br>
-      3. We do not intentionally sell customer personal information to third parties.<br>
-      4. Information may be shared with service providers when necessary to provide requested services or comply with applicable laws.<br>
-      5. Customers should avoid sending passwords, payment card details or other sensitive information through the inquiry form.<br>
-      6. Customers may contact us to request information about their personal data or request its deletion, subject to legal and operational requirements.
-    </p>
-    <h3>Contact Information</h3>
-    <p>Business: NEXORA<br>Country: Bangladesh<br>Email: mdhabibss15987@gmail.com<br>WhatsApp: +8801917716922</p>
-    <p style="text-align:center;margin-top:30px;color:#aaa;font-size:13px">Last Updated: 06 December 2026<br>© 2026 NEXORA. All Rights Reserved.</p>
+  <div class="wrap">
+    <h1>Power Your Vision With NEXORA</h1>
+    <p>High-performance VPS Hosting for the next generation.<br>Reliable Cloud Infrastructure for Developers and Businesses.</p>
+    <a href="#services" class="btn">View VPS Plans</a>
+    <a href="#account" class="btn secondary">Customer Login</a>
   </div>
 </section>
-<section id="contact">
-  <h2>Follow the Growth of NEXORA</h2><p>Email: mdhabibss15987@gmail.com</p>
-  <a href="mailto:mdhabibss15987@gmail.com" class="btn">Email Us</a>
-  <a href="https://wa.me/8801917716922" class="btn" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<section id="services">
+ <div class="wrap">
+  <h2>Our VPS Hosting Packages</h2><p class="muted">Choose a package and submit an order request after creating an account.</p>
+  <div class="grid">
+   <div class="card"><h3>Starter</h3><p>2 vCPU<br>4GB RAM<br>50GB SSD</p><h2 class="price">$9 / Month</h2><button class="btn choose" data-plan="Starter - $9/month">Choose Starter</button></div>
+   <div class="card"><h3>Business</h3><p>4 vCPU<br>8GB RAM<br>100GB SSD</p><h2 class="price">$19 / Month</h2><button class="btn choose" data-plan="Business - $19/month">Choose Business</button></div>
+   <div class="card"><h3>Enterprise</h3><p>8 vCPU<br>16GB RAM<br>200GB SSD</p><h2 class="price">$39 / Month</h2><button class="btn choose" data-plan="Enterprise - $39/month">Choose Enterprise</button></div>
+  </div>
+  <p class="small">Pricing and availability are subject to confirmation. Submitting an order request does not automatically provision a VPS.</p>
+ </div>
 </section>
-<footer>
-  <b style="color:white;font-size:22px">NEXORA</b>
-  <p>Cloud Infrastructure &amp; VPS Hosting</p>
-  <a href="#services">Services</a><a href="#about">About</a><a href="#terms">Terms &amp; Conditions</a><a href="#terms">Refund Policy</a><a href="#privacy">Privacy Policy</a>
-  <p>© 2026 NEXORA. All Rights Reserved.</p><p>Made in Bangladesh.</p>
-</footer>
-<a class="whatsapp-float" href="https://wa.me/8801917716922?text=Hello%20NEXORA%2C%20I%20want%20VPS%20Hosting" target="_blank" rel="noopener" aria-label="Contact NEXORA on WhatsApp">💬</a>
-<script>
-document.getElementById('interestForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const pkg = document.getElementById('package').value;
-  const msg = document.getElementById('message').value.trim();
-  const text = "New NEXORA Interest\n\nName: " + name + "\nEmail: " + email + "\nPackage: " + pkg + "\nMessage: " + msg;
-  const whatsappURL = "https://wa.me/8801917716922?text=" + encodeURIComponent(text);
-  window.open(whatsappURL, "_blank");
-});
-</script>
+
+<section id="account">
+ <div class="wrap">
+  <h2>Customer & Admin Portal</h2>
+  <p class="muted">Create an account or sign in to manage VPS order requests.</p>
+  <div id="authPanel" class="panel" style="max-width:520px;margin:auto">
+   <div class="tabs"><button type="button" id="showLogin">Login</button><button type="button" id="showSignup">Create Account</button></div>
+   <form id="authForm">
+    <label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <label>Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+    <button class="btn" id="authSubmit" type="submit">Login</button>
+   </form>
+   <div id="authMessage" class="status hidden"></div>
+   <p class="small">Registration may require email confirmation. Check your inbox if Supabase asks you to verify your email.</p>
+  </div>
+
+  <div id="dashboard" class="hidden">
+   <div class="panel">
+    <div class="row"><div><h2 id="dashTitle">Customer Dashboard</h2><p id="signedEmail" class="muted"></p></div><button class="btn danger" id="logoutBtn" type="button">Logout</button></div>
+    <div id="dashMessage" class="status hidden"></div>
+   </div>
+
+   <div id="customerArea" class="grid">
+    <div class="panel">
+     <h3>Request a VPS</h3>
+     <form id="orderForm">
+      <label>Your name</label><input id="customerName" required maxlength="100" placeholder="Full name">
+      <label>VPS package</label>
+      <select id="orderPlan"><option>Starter - $9/month</option><option>Business - $19/month</option><option>Enterprise - $39/month</option></select>
+      <label>Preferred server location</label><input id="serverLocation" maxlength="100" placeholder="e.g. Singapore (optional)">
+      <label>Notes</label><textarea id="orderNotes" maxlength="1000" placeholder="Tell us your requirements (optional)"></textarea>
+      <button class="btn" type="submit">Submit Order Request</button>
+     </form>
+     <p class="small">No payment is collected here. NEXORA will confirm availability and payment separately.</p>
+    </div>
+    <div class="panel">
+     <h3>My VPS Requests</h3>
+     <div class="table-wrap"><table><thead><tr><th>Plan</th><th>Status</th><th>Date</th></tr></thead><tbody id="myOrders"><tr><td colspan="3">Loading...</td></tr></tbody></table></div>
+    </div>
+   </div>
+
+   <div id="adminArea" class="panel hidden" style="margin-top:18px">
+    <h2>Admin Dashboard</h2>
+    <p class="muted">Review customer requests and update their status.</p>
+    <div class="row">
+     <button class="btn secondary" id="refreshOrders" type="button">Refresh Orders</button>
+     <span class="small">Admin access is checked from the Supabase profiles table.</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Plan</th><th>Location / Notes</th><th>Status</th><th>Update</th></tr></thead><tbody id="allOrders"><tr><td colspan="5">Loading...</td></tr></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about"><div class="wrap"><h2>About NEXORA</h2><p class="muted" style="max-width:750px;margin:auto">NEXORA is a cloud infrastructure and VPS hosting brand from Bangladesh. Our mission is to provide affordable and scalable VPS solutions for developers, businesses and creators. Service availability will be confirmed before an order is accepted.</p></div></section>
+<section id="faq"><div class="wrap"><h2>Frequently Asked Questions</h2><div class="grid">
+ <div class="card"><h3>Is NEXORA live now?</h3><p>Our website accepts account registrations and VPS order requests. Actual service availability must be confirmed.</p></div>
+ <div class="card"><h3>How can I pay?</h3><p>Payment integration is not enabled on this page. Payment instructions will be shared after order review.</p></div>
+ <div class="card"><h3>Will my VPS start automatically?</h3><p>No. An admin must confirm the request and arrange server provisioning.</p></div>
+ </div></div></section>
+<section id="terms"><div class="policy">
+ <h2 style="text-align:center">Terms & Conditions</h2>
+ <p>1. By requesting NEXORA services, customers agree to these terms.<br>2. Illegal activities, spam, hacking, phishing, malware distribution and abuse are prohibited.<br>3. Any uptime target is subject to the actual infrastructure, maintenance and external network conditions; no uptime guarantee is made by this request portal.<br>4. Customers are responsible for maintaining their own data backups.<br>5. NEXORA may suspend services involved in illegal or prohibited activities.<br>6. Customers must provide accurate registration and contact information.</p>
+ <h2 style="text-align:center">Refund Policy</h2><p>No payment is collected through this website at present. If a payment is accepted in the future, the applicable refund terms will be provided before payment. Contact support for questions.</p>
+ <h2 style="text-align:center">Privacy Policy</h2><p>We use account information and order request details to operate customer accounts and respond to service requests. Do not submit passwords, card details or other sensitive information in order notes. Account and order information is stored in the connected Supabase project and access is controlled by database permissions.</p>
+ <h3>Contact</h3><p>Email: <a href="mailto:mdhabibss15987@gmail.com">mdhabibss15987@gmail.com</a><br>WhatsApp: <a href="https://wa.me/8801917716922">+8801917716922</a><br>Country: Bangladesh</p>
+</div></section>
+<footer><b style="color:white;font-size:22px">NEXORA</b><p>Cloud Infrastructure & VPS Hosting</p><a href="#services">Services</a><a href="#account">Customer Portal</a><a href="#terms">Policies</a><p>© 2026 NEXORA. Made in Bangladesh.</p></footer>
+<a class="wa" href="https://wa.me/8801917716922?text=Hello%20NEXORA%2C%20I%20need%20VPS%20hosting%20information" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const supabaseUrl = 'https://sofvpoatgwsijisfeova.supabase.co';
-  const supabaseKey = 'sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2';
-  const mySupabase = supabase.createClient(supabaseUrl, supabaseKey);
-  console.log('Supabase Connected!');
+'use strict';
+// NEXORA Supabase project configuration
+const SUPABASE_URL = 'https://sofvpoatgwsijisfeova.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let signupMode = false;
+let currentUser = null;
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+function message(id, text, type='') {
+  const el=$(id); el.textContent=text; el.className='status'+(type?' '+type:'');
+  el.classList.remove('hidden');
+}
+function clearMessage(id){$(id).textContent='';$(id).classList.add('hidden');}
+function setAuthMode(signup){
+  signupMode=signup;
+  $('authSubmit').textContent=signup?'Create Account':'Login';
+  $('authPassword').autocomplete=signup?'new-password':'current-password';
+  $('showSignup').style.background=signup?'#7c3aed':'#30264d';
+  $('showLogin').style.background=signup?'#30264d':'#7c3aed';
+  clearMessage('authMessage');
+}
+$('showLogin').addEventListener('click',()=>setAuthMode(false));
+$('showSignup').addEventListener('click',()=>setAuthMode(true));
+document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{
+  $('orderPlan').value=btn.dataset.plan;
+  $('account').scrollIntoView({behavior:'smooth'});
+  if(!currentUser) setAuthMode(false);
+}));
+
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault(); clearMessage('authMessage');
+ const email=$('authEmail').value.trim().toLowerCase();
+ const password=$('authPassword').value;
+ $('authSubmit').disabled=true;
+ try{
+  if(signupMode){
+   const {data,error}=await db.auth.signUp({email,password});
+   if(error) throw error;
+   if(data.session){message('authMessage','Account created. You are now signed in.','ok');}
+   else {message('authMessage','Registration submitted. Please check your email for a confirmation link, then return here and Login.','ok');}
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   message('authMessage','Login successful.','ok');
+  }
+ }catch(err){message('authMessage',err.message||'Something went wrong.','err');}
+ finally{$('authSubmit').disabled=false;}
+});
+
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await db.auth.signOut();
+ if(error) message('dashMessage',error.message,'err');
+});
+$('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser){message('dashMessage','Please login first.','err');return;}
+ const payload={
+  user_id:currentUser.id,
+  customer_name:$('customerName').value.trim(),
+  plan:$('orderPlan').value,
+  server_location:$('serverLocation').value.trim()||'Not specified',
+  notes:$('orderNotes').value.trim()||null
+ };
+ try{
+  const {error}=await db.from('vps_orders').insert(payload);
+  if(error) throw error;
+  $('orderForm').reset();
+  message('dashMessage','Your VPS request was submitted. NEXORA will review it.','ok');
+  await loadMyOrders();
+ }catch(err){message('dashMessage','Could not submit order: '+err.message,'err');}
+});
+$('refreshOrders').addEventListener('click',loadAllOrders);
+
+async function loadMyOrders(){
+ const body=$('myOrders');body.replaceChildren();
+ const {data,error}=await db.from('vps_orders').select('id,plan,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+ if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent=error.message;tr.append(td);body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No VPS requests yet.';tr.append(td);body.append(tr);return;}
+ data.forEach(o=>{const tr=document.createElement('tr');[o.plan,o.status,new Date(o.created_at).toLocaleDateString()].forEach(v=>{const td=document.createElement('td');td.textContent=v||'-';tr.append(td)});body.append(tr);});
+}
+async function loadAllOrders(){
+ const body=$('allOrders');body.replaceChildren();
+ const {data,error}=await db.from('vps_orders').select('id,user_id,customer_name,plan,server_location,notes,status,created_at').order('created_at',{ascending:false});
+ if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent=error.message;tr.append(td);body.append(tr);return;}
+ if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No customer orders yet.';tr.append(td);body.append(tr);return;}
+ data.forEach(o=>{
+  const tr=document.createElement('tr');
+  const customer=document.createElement('td');customer.textContent=o.customer_name||o.user_id;tr.append(customer);
+  const plan=document.createElement('td');plan.textContent=o.plan;tr.append(plan);
+  const notes=document.createElement('td');notes.textContent=(o.server_location||'')+(o.notes?' / '+o.notes:'');tr.append(notes);
+  const statusCell=document.createElement('td');const select=document.createElement('select');
+  ['Pending','Approved','Provisioning','Active','Rejected','Cancelled'].forEach(s=>{const op=document.createElement('option');op.value=s;op.textContent=s;if(s===o.status)op.selected=true;select.append(op)});
+  statusCell.append(select);tr.append(statusCell);
+  const action=document.createElement('td');const btn=document.createElement('button');btn.className='btn';btn.textContent='Save';
+  btn.addEventListener('click',async()=>{
+   btn.disabled=true;
+   const {error}=await db.from('vps_orders').update({status:select.value}).eq('id',o.id);
+   btn.disabled=false;
+   if(error) alert('Update failed: '+error.message); else {btn.textContent='Saved';setTimeout(()=>btn.textContent='Save',1500);}
+  });
+  action.append(btn);tr.append(action);body.append(tr);
+ });
+}
+async function showSession(session){
+ currentUser=session?.user||null;
+ $('authPanel').classList.toggle('hidden',!!currentUser);
+ $('dashboard').classList.toggle('hidden',!currentUser);
+ if(!currentUser){isAdmin=false;return;}
+ $('signedEmail').textContent=currentUser.email||'';
+ $('customerArea').classList.remove('hidden');
+ $('adminArea').classList.add('hidden');
+ $('dashTitle').textContent='Customer Dashboard';
+ // Admin privileges are read from the protected profiles table, never from browser input.
+ const {data:profile,error}=await db.from('profiles').select('role').eq('id',currentUser.id).maybeSingle();
+ if(!error && profile && profile.role==='admin'){
+  isAdmin=true;$('dashTitle').textContent='NEXORA Admin Dashboard';
+  $('customerArea').classList.add('hidden');$('adminArea').classList.remove('hidden');
+  await loadAllOrders();
+ }else{
+  isAdmin=false;await loadMyOrders();
+ }
+}
+setAuthMode(false);
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ await showSession(session);
+})();
+db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showSession(session),0);});
 </script>
-  </body>
+</body>
 </html>
