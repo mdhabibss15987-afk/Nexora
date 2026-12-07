@@ -231,7 +231,7 @@ async function loadAllOrders(){
    btn.disabled=false;
    if(error) alert('Update failed: '+error.message); else {btn.textContent='Saved';setTimeout(()=>btn.textContent='Save',1500);}
   });
-  action.append(btn);tr.append(action);body.append(tr);
+  action.append(btn);tr.append(action);
  });
 }
 async function showSession(session){
