@@ -35,7 +35,6 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
     <a href="#terms">Policies</a><a href="#account" class="btn">Login / Register</a>
   </div>
 </nav>
-
 <section class="hero">
   <div class="wrap">
     <h1>Power Your Vision With NEXORA</h1>
@@ -44,7 +43,6 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
     <a href="#account" class="btn secondary">Customer Login</a>
   </div>
 </section>
-
 <section id="services">
  <div class="wrap">
   <h2>Our VPS Hosting Packages</h2><p class="muted">Choose a package and submit an order request after creating an account.</p>
@@ -56,7 +54,6 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
   <p class="small">Pricing and availability are subject to confirmation. Submitting an order request does not automatically provision a VPS.</p>
  </div>
 </section>
-
 <section id="account">
  <div class="wrap">
   <h2>Customer & Admin Portal</h2>
@@ -71,13 +68,11 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
    <div id="authMessage" class="status hidden"></div>
    <p class="small">Registration may require email confirmation. Check your inbox if Supabase asks you to verify your email.</p>
   </div>
-
   <div id="dashboard" class="hidden">
    <div class="panel">
     <div class="row"><div><h2 id="dashTitle">Customer Dashboard</h2><p id="signedEmail" class="muted"></p></div><button class="btn danger" id="logoutBtn" type="button">Logout</button></div>
     <div id="dashMessage" class="status hidden"></div>
    </div>
-
    <div id="customerArea" class="grid">
     <div class="panel">
      <h3>Request a VPS</h3>
@@ -96,7 +91,6 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
      <div class="table-wrap"><table><thead><tr><th>Plan</th><th>Status</th><th>Date</th></tr></thead><tbody id="myOrders"><tr><td colspan="3">Loading...</td></tr></tbody></table></div>
     </div>
    </div>
-
    <div id="adminArea" class="panel hidden" style="margin-top:18px">
     <h2>Admin Dashboard</h2>
     <p class="muted">Review customer requests and update their status.</p>
@@ -109,7 +103,6 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
   </div>
  </div>
 </section>
-
 <section id="about"><div class="wrap"><h2>About NEXORA</h2><p class="muted" style="max-width:750px;margin:auto">NEXORA is a cloud infrastructure and VPS hosting brand from Bangladesh. Our mission is to provide affordable and scalable VPS solutions for developers, businesses and creators. Service availability will be confirmed before an order is accepted.</p></div></section>
 <section id="faq"><div class="wrap"><h2>Frequently Asked Questions</h2><div class="grid">
  <div class="card"><h3>Is NEXORA live now?</h3><p>Our website accepts account registrations and VPS order requests. Actual service availability must be confirmed.</p></div>
@@ -125,19 +118,15 @@ footer{padding:32px 18px;text-align:center;background:#07071a;color:#aaa;line-he
 </div></section>
 <footer><b style="color:white;font-size:22px">NEXORA</b><p>Cloud Infrastructure & VPS Hosting</p><a href="#services">Services</a><a href="#account">Customer Portal</a><a href="#terms">Policies</a><p>© 2026 NEXORA. Made in Bangladesh.</p></footer>
 <a class="wa" href="https://wa.me/8801917716922?text=Hello%20NEXORA%2C%20I%20need%20VPS%20hosting%20information" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-// NEXORA Supabase project configuration
 const SUPABASE_URL = 'https://sofvpoatgwsijisfeova.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 let signupMode = false;
 let currentUser = null;
 let isAdmin = false;
-
 const $ = id => document.getElementById(id);
 function message(id, text, type='') {
   const el=$(id); el.textContent=text; el.className='status'+(type?' '+type:'');
@@ -159,7 +148,6 @@ document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',(
   $('account').scrollIntoView({behavior:'smooth'});
   if(!currentUser) setAuthMode(false);
 }));
-
 $('authForm').addEventListener('submit',async e=>{
  e.preventDefault(); clearMessage('authMessage');
  const email=$('authEmail').value.trim().toLowerCase();
@@ -179,7 +167,6 @@ $('authForm').addEventListener('submit',async e=>{
  }catch(err){message('authMessage',err.message||'Something went wrong.','err');}
  finally{$('authSubmit').disabled=false;}
 });
-
 $('logoutBtn').addEventListener('click',async()=>{
  const {error}=await db.auth.signOut();
  if(error) message('dashMessage',error.message,'err');
@@ -203,7 +190,6 @@ $('orderForm').addEventListener('submit',async e=>{
  }catch(err){message('dashMessage','Could not submit order: '+err.message,'err');}
 });
 $('refreshOrders').addEventListener('click',loadAllOrders);
-
 async function loadMyOrders(){
  const body=$('myOrders');body.replaceChildren();
  const {data,error}=await db.from('vps_orders').select('id,plan,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});
@@ -213,7 +199,7 @@ async function loadMyOrders(){
 }
 async function loadAllOrders(){
  const body=$('allOrders');body.replaceChildren();
- const {data,error}=await db.from('vps_orders').select('id,user_id,customer_name,plan,server_location,notes,status,created_at').order('created_at',{ascending:false});
+ const {data,error}=await db.rpc('get_all_orders');
  if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent=error.message;tr.append(td);body.append(tr);return;}
  if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No customer orders yet.';tr.append(td);body.append(tr);return;}
  data.forEach(o=>{
@@ -227,7 +213,7 @@ async function loadAllOrders(){
   const action=document.createElement('td');const btn=document.createElement('button');btn.className='btn';btn.textContent='Save';
   btn.addEventListener('click',async()=>{
    btn.disabled=true;
-   const {error}=await db.from('vps_orders').update({status:select.value}).eq('id',o.id);
+   const {error}=await db.rpc('update_order_status',{p_id:o.id,p_status:select.value});
    btn.disabled=false;
    if(error) alert('Update failed: '+error.message); else {btn.textContent='Saved';setTimeout(()=>btn.textContent='Save',1500);}
   });
@@ -243,7 +229,6 @@ async function showSession(session){
  $('customerArea').classList.remove('hidden');
  $('adminArea').classList.add('hidden');
  $('dashTitle').textContent='Customer Dashboard';
- // Admin privileges are read from the protected profiles table, never from browser input.
  const {data:profile,error}=await db.from('profiles').select('role').eq('id',currentUser.id).maybeSingle();
  if(!error && profile && profile.role==='admin'){
   isAdmin=true;$('dashTitle').textContent='NEXORA Admin Dashboard';
