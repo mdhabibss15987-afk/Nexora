@@ -1,99 +1,68 @@
 
-
-async function loadAllOrders(){
- const btn = $('refreshOrders');
- const body = $('allOrders');
-
- if (!isAdmin) {
-   message('dashMessage','Admin permission required.','err');
-   return;
- }
-
- btn.disabled = true;
- btn.textContent = 'Loading...';
- body.innerHTML = '<tr><td colspan="5">Loading orders...</td></tr>';
-
- try {
-   const {data,error} = await db.rpc('get_all_orders');
-
-   if(error) throw error;
-
-   body.replaceChildren();
-
-   if(!data || data.length === 0){
-     body.innerHTML = '<tr><td colspan="5">No customer orders yet.</td></tr>';
-   } else {
-     data.forEach(o => {
-       const tr = document.createElement('tr');
-
-       const customer = document.createElement('td');
-       customer.textContent = o.customer_name || o.user_id;
-       tr.append(customer);
-
-       const plan = document.createElement('td');
-       plan.textContent = o.plan || '-';
-       tr.append(plan);
-
-       const notes = document.createElement('td');
-       notes.textContent = (o.server_location || '') +
-         (o.notes ? ' / ' + o.notes : '');
-       tr.append(notes);
-
-       const statusCell = document.createElement('td');
-       const select = document.createElement('select');
-
-       ['Pending','Approved','Provisioning','Active','Rejected','Cancelled']
-       .forEach(s => {
-         const op = document.createElement('option');
-         op.value = s;
-         op.textContent = s;
-         if(s === o.status) op.selected = true;
-         select.append(op);
-       });
-
-       statusCell.append(select);
-       tr.append(statusCell);
-
-       const action = document.createElement('td');
-       const save = document.createElement('button');
-       save.className = 'btn';
-       save.textContent = 'Save';
-
-       save.addEventListener('click', async () => {
-         save.disabled = true;
-         try {
-           const {error} = await db.rpc('update_order_status',{
-             p_id:o.id,
-             p_status:select.value
-           });
-           if(error) throw error;
-           save.textContent = 'Saved';
-         } catch(err) {
-           alert('Update failed: ' + err.message);
-         } finally {
-           save.disabled = false;
-         }
-       });
-
-       action.append(save);
-       tr.append(action);
-       body.append(tr);
-     });
-   }
-
-   message('dashMessage','Orders refreshed successfully.','ok');
-
- } catch(err) {
-   body.innerHTML = '';
-   const tr = document.createElement('tr');
-   const td = document.createElement('td');
-   td.colSpan = 5;
-   td.textContent = 'Database Error: ' + err.message;
-   tr.append(td);
-   body.append(tr);
-   message('dashMessage','Could not load orders: '+err.message,'err');
- } finally {
-   btn.disabled = false;
-   btn.textContent = 'Refresh Orders';
- }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora - VPS Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:20px}
+h1{color:#38bdf8}.card{background:#1e293b;padding:16px;border-radius:12px;margin:12px 0}
+button{background:#38bdf8;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0}
+.order{background:#0f172a;padding:12px;border-radius:8px;margin:8px 0;border:1px solid #334155}
+</style>
+</head>
+<body>
+<h1>Nexora VPS</h1>
+<p>Fast & Cheap VPS in Bangladesh</p>
+<div class="card">
+<h2>Order VPS</h2>
+<input id="c_name" placeholder="Your Name">
+<input id="c_email" placeholder="Email">
+<input id="c_phone" placeholder="Phone / WhatsApp">
+<select id="c_package"><option>Basic - 4GB RAM - 300 BDT</option><option>Pro - 8GB RAM - 600 BDT</option><option>Ultra - 16GB RAM - 1000 BDT</option></select>
+<select id="c_pay"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+<input id="c_trx" placeholder="Transaction ID">
+<button onclick="placeOrder()">Request Order</button>
+<p id="order_msg"></p>
+</div>
+<div class="card">
+<h2>Admin Login</h2>
+<input id="a_email" placeholder="Admin Email">
+<input id="a_pass" type="password" placeholder="Password">
+<button onclick="adminLogin()">Login</button>
+<button onclick="loadOrders()">Refresh Orders</button>
+<div id="orders_list"><p>No orders yet. Click Refresh Orders.</p></div>
+</div>
+<script>
+const SUPABASE_URL = "https://sofvpoatgwsijisfeova.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+async function placeOrder(){
+  const data = {customer_name: document.getElementById('c_name').value, customer_email: document.getElementById('c_email').value, customer_phone: document.getElementById('c_phone').value, package: document.getElementById('c_package').value, payment_method: document.getElementById('c_pay').value, transaction_id: document.getElementById('c_trx').value, status: 'pending'};
+  const {error} = await db.from('orders').insert([data]);
+  document.getElementById('order_msg').innerText = error ? 'Error: '+error.message : 'Order placed! Admin will contact you.';
 }
+async function adminLogin(){
+  const email = document.getElementById('a_email').value;
+  const pass = document.getElementById('a_pass').value;
+  const {error} = await db.auth.signInWithPassword({email:email, password:pass});
+  alert(error ? 'Login failed: '+error.message : 'Login success! Now click Refresh Orders');
+}
+async function loadOrders(){
+  const box = document.getElementById('orders_list');
+  box.innerHTML = 'Loading...';
+  let {data, error} = await db.rpc('get_all_orders');
+  if(error || !data){
+    const r2 = await db.from('orders').select('*').order('created_at',{ascending:false});
+    data = r2.data; error = r2.error;
+  }
+  if(error){ box.innerHTML = 'Error: '+error.message; return; }
+  if(!data || data.length===0){ box.innerHTML = 'No orders found'; return; }
+  box.innerHTML = data.map(o=>`<div class="order"><b>${o.customer_name||''}</b> - ${o.package||''}<br>Email: ${o.customer_email||''}<br>Phone: ${o.customer_phone||''}<br>Trx: ${o.transaction_id||''}<br>Status: ${o.status||''}<br><small>${o.created_at||''}</small></div>`).join('');
+}
+</script>
+</body>
+</html>
