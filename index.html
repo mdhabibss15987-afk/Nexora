@@ -6,231 +6,552 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050a1f">
 <meta name="description" content="VEYLIXOR Cloud Infrastructure and VPS Hosting.">
-<title>VEYLIXOR - VPS Hosting</title>
+<title>VEYLIXOR - Cloud Infrastructure</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#050a1f;color:#fff;margin:0;padding:20px;max-width:900px;margin:auto}
+body{
+ font-family:Arial,sans-serif;
+ background:#050a1f;color:#fff;
+ margin:0;padding:20px;
+ max-width:900px;margin:auto;
+}
 h1{color:#38bdf8}
-.card{background:#0e1738;padding:18px;border-radius:14px;margin:16px 0;border:1px solid #26365e}
-input,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #334155;background:#172554;color:white}
-button{background:#2563eb;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+h2{color:#fff}
+.card{
+ background:#0e1738;padding:20px;
+ border-radius:14px;margin:16px 0;
+ border:1px solid #26365e;
+}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #334155;
+ background:#172554;color:white;
+}
+button{
+ background:#2563eb;color:white;border:0;
+ padding:12px 17px;border-radius:8px;
+ font-weight:bold;cursor:pointer;margin:4px;
+}
 button:disabled{opacity:.5;cursor:not-allowed}
-.approve{background:#15803d}.reject{background:#dc2626}.refresh{background:#475569}.logout{background:#64748b}
-.order{background:#080f27;padding:14px;border-radius:10px;margin:12px 0;border:1px solid #334155;overflow-wrap:anywhere}
-.status{display:inline-block;padding:5px 10px;border-radius:6px;font-weight:bold;margin:8px 0}
-.pending{background:#854d0e}.approved{background:#166534}.rejected{background:#991b1b}
-.message{color:#38bdf8;font-weight:bold}.small{color:#94a3b8;font-size:12px}
+.approve{background:#15803d}
+.reject{background:#dc2626}
+.refresh{background:#475569}
+.logout{background:#64748b}
+.copy-btn{background:#15803d}
+.whatsapp-btn{background:#16a34a}
+.order{
+ background:#080f27;padding:15px;
+ border-radius:10px;margin:12px 0;
+ border:1px solid #334155;
+ overflow-wrap:anywhere;
+}
+.status{
+ display:inline-block;padding:6px 10px;
+ border-radius:6px;font-weight:bold;margin:8px 0;
+}
+.pending{background:#854d0e}
+.approved{background:#166534}
+.rejected{background:#991b1b}
+.message{color:#38bdf8;font-weight:bold}
+.small{color:#94a3b8;font-size:12px}
 #admin_panel{display:none}
+.payment-box{
+ background:#080f27;border:1px solid #e11d48;
+ border-radius:12px;padding:15px;margin:12px 0;
+}
+.payment-number{
+ font-size:26px;font-weight:bold;
+ color:#f472b6;margin:14px 0;
+}
+.payment-instruction{
+ color:#cbd5e1;line-height:1.8;font-size:14px;
+}
+.hidden{display:none}
+.hero{text-align:center;padding:15px 0}
+.hero h1{font-size:34px}
+.package{
+ background:#101e43;padding:12px;
+ border-radius:9px;margin:8px 0;
+}
+.footer{
+ text-align:center;color:#94a3b8;
+ padding:25px 10px;font-size:13px;
+}
+#whatsapp_float{
+ position:fixed;right:18px;bottom:20px;
+ background:#16a34a;color:white;
+ padding:14px 18px;border-radius:40px;
+ text-decoration:none;font-weight:bold;
+ box-shadow:0 4px 15px #0008;
+ z-index:999;
+}
 </style>
 </head>
+
 <body>
+
+<div class="hero">
 <h1>VEYLIXOR VPS</h1>
 <p>Powering the Digital Future</p>
 <p>Fast &amp; Cheap VPS Hosting in Bangladesh</p>
+</div>
+
+<div class="card">
+<h2>Our VPS Packages</h2>
+<div class="package">Basic - 4GB RAM - 300 BDT</div>
+<div class="package">Pro - 8GB RAM - 600 BDT</div>
+<div class="package">Ultra - 16GB RAM - 1000 BDT</div>
+</div>
 
 <div class="card">
 <h2>Order VPS</h2>
+
 <input id="c_name" placeholder="Your Name">
 <input id="c_email" type="email" placeholder="Email Address">
-<input id="c_phone" placeholder="Phone / WhatsApp">
+<input id="c_phone" placeholder="Phone / WhatsApp Number">
+
 <select id="c_package">
-<option>Basic - 4GB RAM - 300 BDT</option>
-<option>Pro - 8GB RAM - 600 BDT</option>
-<option>Ultra - 16GB RAM - 1000 BDT</option>
+<option value="Basic - 4GB RAM - 300 BDT">Basic - 4GB RAM - 300 BDT</option>
+<option value="Pro - 8GB RAM - 600 BDT">Pro - 8GB RAM - 600 BDT</option>
+<option value="Ultra - 16GB RAM - 1000 BDT">Ultra - 16GB RAM - 1000 BDT</option>
 </select>
-<select id="c_pay"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
-<input id="c_trx" placeholder="Transaction ID">
-<button id="order_btn" onclick="placeOrder()">Request Order</button>
+
+<label>Payment Method</label>
+<select id="c_pay" onchange="showPaymentInfo()">
+<option value="bKash">bKash Personal</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+</select>
+
+<div id="bkash_info" class="payment-box">
+<h3 style="color:#f472b6">bKash Personal Payment</h3>
+<p class="payment-instruction">
+Send Money to this bKash Personal number:
+</p>
+
+<div class="payment-number">01917716922</div>
+
+<button type="button" class="copy-btn" onclick="copyBkash()">
+Copy bKash Number
+</button>
+
+<p class="payment-instruction">
+<strong>Payment Instructions:</strong><br>
+1. Open your bKash App.<br>
+2. Select Send Money.<br>
+3. Enter number: 01917716922<br>
+4. Send the exact VPS package amount.<br>
+5. Enter your Transaction ID below.
+</p>
+</div>
+
+<div id="other_payment_info" class="payment-box hidden">
+<h3>Payment Information</h3>
+<p class="payment-instruction">
+For Nagad or Rocket payment instructions, please contact our support team.
+</p>
+<a href="https://wa.me/8801917716922"
+style="color:#4ade80" target="_blank" rel="noopener">
+Contact WhatsApp Support
+</a>
+</div>
+
+<label>Payment Transaction ID</label>
+<input id="c_trx" placeholder="Enter Transaction ID">
+
+<button id="order_btn" onclick="placeOrder()">
+Request Order
+</button>
+
 <p id="order_msg" class="message"></p>
+
+<button class="whatsapp-btn" onclick="contactSupport()">
+WhatsApp Support
+</button>
+</div>
+
+<div class="card">
+<h2>Customer Support</h2>
+<p>Need help with VPS hosting or payment?</p>
+<p>WhatsApp: +8801917716922</p>
+<button class="whatsapp-btn" onclick="contactSupport()">
+Chat With Us on WhatsApp
+</button>
 </div>
 
 <div class="card">
 <h2>Admin Login</h2>
+
 <input id="a_email" type="email" placeholder="Admin Email">
 <input id="a_pass" type="password" placeholder="Password">
+
 <button id="login_btn" onclick="adminLogin()">Login</button>
+
 <div id="admin_panel">
 <hr>
 <h2>Admin Dashboard</h2>
-<button class="refresh" onclick="loadOrders()">Refresh Orders</button>
-<button class="logout" onclick="adminLogout()">Logout</button>
-<div id="orders_list"><p>No orders yet.</p></div>
+
+<button class="refresh" onclick="loadOrders()">
+Refresh Orders
+</button>
+
+<button class="logout" onclick="adminLogout()">
+Logout
+</button>
+
+<div id="orders_list">
+<p>No orders yet.</p>
 </div>
+</div>
+
 <p id="admin_msg" class="message"></p>
 </div>
 
+<div class="footer">
+<p>VEYLIXOR - Cloud Infrastructure</p>
+<p>Powering the Digital Future</p>
+<p>WhatsApp Support: +8801917716922</p>
+</div>
+
+<a id="whatsapp_float"
+href="https://wa.me/8801917716922"
+target="_blank" rel="noopener">
+WhatsApp
+</a>
+
 <script>
-const SUPABASE_URL = "https://sofvpoatgwsijisfeova.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2";
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL =
+"https://sofvpoatgwsijisfeova.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2";
+
+const BKASH_NUMBER = "01917716922";
+const WHATSAPP_NUMBER = "8801917716922";
+
+const db = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 let isAdmin = false;
 let busyOrders = new Set();
 
 function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ }[c]));
+}
+
+function contactSupport(){
+ const message =
+ "Hello VEYLIXOR, I need help with VPS hosting.";
+ window.open(
+  "https://wa.me/"+WHATSAPP_NUMBER+
+  "?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+async function copyBkash(){
+ try{
+  await navigator.clipboard.writeText(BKASH_NUMBER);
+  alert("bKash number copied: "+BKASH_NUMBER);
+ }catch(error){
+  const input=document.createElement("textarea");
+  input.value=BKASH_NUMBER;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+  alert("bKash number: "+BKASH_NUMBER);
+ }
+}
+
+function showPaymentInfo(){
+ const method=document.getElementById("c_pay").value;
+
+ document.getElementById("bkash_info")
+ .classList.toggle("hidden",method!=="bKash");
+
+ document.getElementById("other_payment_info")
+ .classList.toggle("hidden",method==="bKash");
 }
 
 async function placeOrder(){
-  const btn = document.getElementById('order_btn');
-  const msg = document.getElementById('order_msg');
-  const name = document.getElementById('c_name').value.trim();
-  const email = document.getElementById('c_email').value.trim();
-  const phone = document.getElementById('c_phone').value.trim();
-  const trx = document.getElementById('c_trx').value.trim();
 
-  if(!name || !email || !phone || !trx){
-    msg.innerText = 'Please fill in all fields.';
-    return;
-  }
+ const btn=document.getElementById("order_btn");
+ const msg=document.getElementById("order_msg");
 
-  btn.disabled = true;
-  msg.innerText = 'Submitting order...';
-  const data = {
-    customer_name:name,
-    customer_email:email,
-    customer_phone:phone,
-    package:document.getElementById('c_package').value,
-    payment_method:document.getElementById('c_pay').value,
-    transaction_id:trx,
-    status:'pending'
-  };
+ const name=document.getElementById("c_name").value.trim();
+ const email=document.getElementById("c_email").value.trim();
+ const phone=document.getElementById("c_phone").value.trim();
+ const trx=document.getElementById("c_trx").value.trim();
 
-  try{
-    const {error} = await db.from('orders').insert([data]);
-    if(error) throw error;
-    msg.innerText = 'Order placed successfully! Admin will contact you.';
-    ['c_name','c_email','c_phone','c_trx'].forEach(id => document.getElementById(id).value='');
-  }catch(error){
-    msg.innerText = 'Error: ' + error.message;
-  }finally{
-    btn.disabled = false;
-  }
+ const payment=document.getElementById("c_pay").value;
+ const packageName=document.getElementById("c_package").value;
+
+ if(!name || !email || !phone || !trx){
+  msg.innerText="Please fill in all fields.";
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  msg.innerText="Please enter a valid email address.";
+  return;
+ }
+
+ if(trx.length<5){
+  msg.innerText="Please enter a valid Transaction ID.";
+  return;
+ }
+
+ btn.disabled=true;
+ msg.innerText="Submitting order...";
+
+ const data={
+  customer_name:name,
+  customer_email:email,
+  customer_phone:phone,
+  package:packageName,
+  payment_method:payment,
+  transaction_id:trx,
+  status:"pending"
+ };
+
+ try{
+  const {error}=await db.from("orders").insert([data]);
+
+  if(error) throw error;
+
+  msg.innerText=
+   "Order placed successfully! Admin will verify your payment.";
+
+  const waMessage=
+   "Hello VEYLIXOR, I submitted a VPS order."+
+   "\nName: "+name+
+   "\nPackage: "+packageName+
+   "\nPayment: "+payment+
+   "\nTransaction ID: "+trx;
+
+  const waLink=
+   "https://wa.me/"+WHATSAPP_NUMBER+
+   "?text="+encodeURIComponent(waMessage);
+
+  const link=document.createElement("a");
+  link.href=waLink;
+  link.target="_blank";
+  link.rel="noopener";
+  link.innerText="Contact Admin on WhatsApp";
+  link.style.cssText=
+   "display:inline-block;color:#4ade80;margin-top:12px;font-weight:bold";
+
+  msg.appendChild(document.createElement("br"));
+  msg.appendChild(link);
+
+  ["c_name","c_email","c_phone","c_trx"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+
+ }catch(error){
+  msg.innerText="Error: "+error.message;
+ }finally{
+  btn.disabled=false;
+ }
 }
 
 async function adminLogin(){
-  const btn = document.getElementById('login_btn');
-  const msg = document.getElementById('admin_msg');
-  const email = document.getElementById('a_email').value.trim();
-  const password = document.getElementById('a_pass').value;
-  if(!email || !password){
-    msg.innerText = 'Enter admin email and password.';
-    return;
-  }
 
-  btn.disabled = true;
-  msg.innerText = 'Logging in...';
-  try{
-    const {error} = await db.auth.signInWithPassword({email, password});
-    if(error) throw error;
-    isAdmin = true;
-    document.getElementById('admin_panel').style.display = 'block';
-    msg.innerText = 'Login successful!';
-    await loadOrders();
-  }catch(error){
-    msg.innerText = 'Login failed: ' + error.message;
-  }finally{
-    btn.disabled = false;
-  }
+ const btn=document.getElementById("login_btn");
+ const msg=document.getElementById("admin_msg");
+
+ const email=document.getElementById("a_email").value.trim();
+ const password=document.getElementById("a_pass").value;
+
+ if(!email || !password){
+  msg.innerText="Enter admin email and password.";
+  return;
+ }
+
+ btn.disabled=true;
+ msg.innerText="Logging in...";
+
+ try{
+  const {error}=await db.auth.signInWithPassword({
+   email,password
+  });
+
+  if(error) throw error;
+
+  isAdmin=true;
+  document.getElementById("admin_panel").style.display="block";
+  msg.innerText="Login successful!";
+
+  await loadOrders();
+
+ }catch(error){
+  msg.innerText="Login failed: "+error.message;
+ }finally{
+  btn.disabled=false;
+ }
 }
 
 async function adminLogout(){
-  await db.auth.signOut();
-  isAdmin = false;
-  document.getElementById('admin_panel').style.display = 'none';
-  document.getElementById('orders_list').innerHTML = '';
-  document.getElementById('admin_msg').innerText = 'Logged out.';
+
+ await db.auth.signOut();
+
+ isAdmin=false;
+
+ document.getElementById("admin_panel").style.display="none";
+ document.getElementById("orders_list").innerHTML="";
+ document.getElementById("admin_msg").innerText="Logged out.";
 }
 
 async function loadOrders(){
-  if(!isAdmin){
-    document.getElementById('admin_msg').innerText = 'Please login first.';
-    return;
-  }
-  const box = document.getElementById('orders_list');
-  box.innerHTML = '<p>Loading orders...</p>';
 
-  const {data,error} = await db.from('orders').select('*').order('created_at',{ascending:false});
-  if(error){
-    box.innerHTML = 'Error: ' + escapeHTML(error.message);
-    return;
-  }
-  if(!data || data.length===0){
-    box.innerHTML = '<p>No orders found.</p>';
-    return;
-  }
+ if(!isAdmin){
+  document.getElementById("admin_msg").innerText="Please login first.";
+  return;
+ }
 
-  box.innerHTML = data.map(o => {
-    const status = String(o.status || 'pending').toLowerCase();
-    const statusClass = status==='approved' ? 'approved' : status==='rejected' ? 'rejected' : 'pending';
-    const id = escapeHTML(o.id);
-    const actions = status==='pending' && o.id != null
-      ? `<button class="approve" data-id="${id}" data-status="approved">Approve</button>
-         <button class="reject" data-id="${id}" data-status="rejected">Reject</button>`
-      : '<p>Order already processed.</p>';
+ const box=document.getElementById("orders_list");
+ box.innerHTML="<p>Loading orders...</p>";
 
-    return `<div class="order">
-      <b>${escapeHTML(o.customer_name)}</b>
-      <p>Package: ${escapeHTML(o.package)}</p>
-      <p>Email: ${escapeHTML(o.customer_email)}</p>
-      <p>Phone: ${escapeHTML(o.customer_phone)}</p>
-      <p>Payment: ${escapeHTML(o.payment_method)}</p>
-      <p>Transaction ID: ${escapeHTML(o.transaction_id)}</p>
-      <span class="status ${statusClass}">Status: ${escapeHTML(status.toUpperCase())}</span>
-      <p class="small">${escapeHTML(o.created_at)}</p>
-      ${actions}
-    </div>`;
-  }).join('');
+ const {data,error}=await db.from("orders")
+ .select("*")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  box.innerHTML="Error: "+escapeHTML(error.message);
+  return;
+ }
+
+ if(!data || data.length===0){
+  box.innerHTML="<p>No orders found.</p>";
+  return;
+ }
+
+ box.innerHTML=data.map(o=>{
+
+  const status=String(o.status || "pending").toLowerCase();
+
+  const statusClass=
+   status==="approved" ? "approved" :
+   status==="rejected" ? "rejected" : "pending";
+
+  const id=escapeHTML(o.id);
+
+  const actions=
+   status==="pending" && o.id!=null
+   ? `<button class="approve"
+       data-id="${id}" data-status="approved">Approve</button>
+      <button class="reject"
+       data-id="${id}" data-status="rejected">Reject</button>`
+   : "<p>Order already processed.</p>";
+
+  return `
+   <div class="order">
+    <b>${escapeHTML(o.customer_name)}</b>
+    <p>Package: ${escapeHTML(o.package)}</p>
+    <p>Email: ${escapeHTML(o.customer_email)}</p>
+    <p>Phone: ${escapeHTML(o.customer_phone)}</p>
+    <p>Payment: ${escapeHTML(o.payment_method)}</p>
+    <p>Transaction ID: ${escapeHTML(o.transaction_id)}</p>
+    <span class="status ${statusClass}">
+     Status: ${escapeHTML(status.toUpperCase())}
+    </span>
+    <p class="small">${escapeHTML(o.created_at)}</p>
+    ${actions}
+   </div>
+  `;
+ }).join("");
 }
 
 async function updateOrder(id,newStatus,button){
-  if(!isAdmin || !id || busyOrders.has(id)) return;
-  const action = newStatus==='approved' ? 'approve' : 'reject';
-  if(!confirm('Are you sure you want to '+action+' this order?')) return;
 
-  busyOrders.add(id);
-  const oldText = button.innerText;
-  button.disabled = true;
-  button.innerText = 'Updating...';
+ if(!isAdmin || !id || busyOrders.has(id)) return;
 
-  try{
-    const {data,error} = await db.from('orders')
-      .update({status:newStatus})
-      .eq('id',id)
-      .eq('status','pending')
-      .select('id');
-    if(error) throw error;
-    if(!data || data.length===0){
-      throw new Error('No order updated. Check admin permission or order status.');
-    }
-    alert('Order '+newStatus+' successfully!');
-    await loadOrders();
-  }catch(error){
-    alert('Update failed: '+error.message);
-    button.disabled = false;
-    button.innerText = oldText;
-  }finally{
-    busyOrders.delete(id);
+ const action=newStatus==="approved" ? "approve" : "reject";
+
+ if(!confirm("Are you sure you want to "+action+" this order?")){
+  return;
+ }
+
+ busyOrders.add(id);
+
+ const oldText=button.innerText;
+ button.disabled=true;
+ button.innerText="Updating...";
+
+ try{
+
+  const {data,error}=await db.from("orders")
+   .update({status:newStatus})
+   .eq("id",id)
+   .eq("status","pending")
+   .select("id");
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   throw new Error(
+    "No order updated. Check admin permission or order status."
+   );
   }
+
+  alert("Order "+newStatus+" successfully!");
+
+  await loadOrders();
+
+ }catch(error){
+
+  alert("Update failed: "+error.message);
+
+  button.disabled=false;
+  button.innerText=oldText;
+
+ }finally{
+  busyOrders.delete(id);
+ }
 }
 
-document.getElementById('orders_list').addEventListener('click', event => {
-  const button = event.target.closest('button[data-id]');
-  if(!button) return;
-  updateOrder(button.dataset.id,button.dataset.status,button);
+document.getElementById("orders_list")
+.addEventListener("click",event=>{
+
+ const button=event.target.closest("button[data-id]");
+
+ if(!button) return;
+
+ updateOrder(
+  button.dataset.id,
+  button.dataset.status,
+  button
+ );
 });
 
 async function checkSession(){
-  const {data,error} = await db.auth.getSession();
-  if(!error && data.session){
-    isAdmin = true;
-    document.getElementById('admin_panel').style.display = 'block';
-    await loadOrders();
-  }
+
+ const {data,error}=await db.auth.getSession();
+
+ if(!error && data.session){
+
+  isAdmin=true;
+
+  document.getElementById("admin_panel").style.display="block";
+
+  await loadOrders();
+ }
 }
+
+showPaymentInfo();
 checkSession();
+
 </script>
 </body>
 </html>
